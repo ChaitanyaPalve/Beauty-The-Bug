@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="good">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beauty &amp; The Bug — GDG On Campus MITAOE × CIPHER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle floating micro-shapes (no heavy background, crisp canvas) -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <span class="geo-dot dot-blue cursor-repel"></span>
+    <span class="geo-dot dot-red cursor-repel"></span>
+    <span class="geo-dot dot-yellow cursor-repel"></span>
+    <span class="geo-dot dot-green cursor-repel"></span>
+    <span class="geo-ring ring-1 cursor-repel"></span>
+    <span class="geo-ring ring-2 cursor-repel"></span>
+    <span class="roaming-bug" id="roamingBug">🪲</span>
+  </div>
+
+  <!-- Annoying Banner (appears in Ragebait Mode!) -->
+  <div class="rage-top-banner" id="rageTopBanner" hidden>
+    <span>🎉 CONGRATS! You moved your mouse 1 pixel! Claim your ₹0 prize!</span>
+    <button type="button" class="rage-claim-btn" id="rageClaimBtn">Claim Now</button>
+    <button type="button" class="rage-banner-x" id="rageBannerX" title="Close (maybe)">&times;</button>
+  </div>
+
+  <!-- Sticky Minimal Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand-lockup" aria-label="Beauty and The Bug Home">
+        <span class="gdg-brackets" aria-hidden="true">
+          <span class="b-blue">&lt;</span><span class="b-green">&gt;</span>
+        </span>
+        <span class="brand-text">BEAUTY <span class="amp-mini">&amp;</span> THE BUG</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#tracks">Tracks</a>
+        <a href="#playground">Playground</a>
+        <a href="#details">Details</a>
+        <a href="#register">Register</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="mode-switch" role="group" aria-label="Experience Mode">
+          <button type="button" class="mode-btn active" data-set-mode="good" id="btnModeGood">
+            <span class="mode-dot good-dot"></span> Good UI
+          </button>
+          <button type="button" class="mode-btn" data-set-mode="ragebait" id="btnModeRage">
+            <span class="mode-dot rage-dot"></span> Ragebait
+          </button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm open-register">Register</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero section">
+      <div class="container">
+        <!-- Collaboration Header -->
+        <div class="collab-bar reveal">
+          <div class="org-pill">
+            <svg class="gdg-logo" viewBox="0 0 48 24" width="38" height="20" aria-hidden="true">
+              <path d="M18 4L6 12l12 8" fill="none" stroke="#4285F4" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M18 4l-6 4" fill="none" stroke="#EA4335" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M30 4l12 8-12 8" fill="none" stroke="#34A853" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M30 20l6-4" fill="none" stroke="#FBBC05" stroke-width="4.2" stroke-linecap="round"/>
+            </svg>
+            <div class="org-meta">
+              <strong>Google Developer Groups</strong>
+              <span>On Campus &bull; MIT Academy of Engineering</span>
+            </div>
+          </div>
+
+          <span class="collab-x" aria-hidden="true">&times;</span>
+
+          <div class="org-pill">
+            <svg class="cipher-logo" viewBox="0 0 36 36" width="28" height="28" aria-hidden="true">
+              <path d="M18 30V18M18 18c-5-2-9-6-10-12 2 3 5 4 7 4-1-3-1-6 0-8 1 3 2 5 3 7 1-2 2-4 3-7 1 2 1 5 0 8 2 0 5-1 7-4-1 6-5 10-10 12z" fill="none" stroke="#8C6239" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="org-meta">
+              <strong class="cipher-word">CIPHER</strong>
+              <span>IT STUDENTS&rsquo; EXECUTIVE COUNCIL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Title with Ladybug Flight Path -->
+        <div class="hero-title-wrap reveal">
+          <svg class="flight-path" viewBox="0 0 560 130" fill="none" aria-hidden="true">
+            <path id="bugFlightPath" d="M 160 95 C 240 120, 390 105, 485 32" stroke="#18181B" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"/>
+          </svg>
+
+          <!-- Interactive Moving Ladybug -->
+          <button type="button" class="ladybug-btn" id="ladybugBtn" title="Catch the bug!" aria-label="Interactive ladybug">
+            <svg class="ladybug-svg" viewBox="0 0 64 64" width="54" height="54">
+              <g transform="rotate(28 32 32)">
+                <!-- Antennae -->
+                <path d="M26 14 C22 8, 18 8, 16 10" stroke="#18181B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <path d="M38 14 C42 8, 46 8, 48 10" stroke="#18181B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <!-- Legs -->
+                <path d="M16 26 L8 22 M14 36 L6 36 M17 46 L10 52" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M48 26 L56 22 M50 36 L58 36 M47 46 L54 52" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Head -->
+                <circle cx="32" cy="18" r="8" fill="#18181B"/>
+                <!-- Body -->
+                <ellipse cx="32" cy="36" rx="16" ry="18" fill="#EA4335" stroke="#18181B" stroke-width="2.5"/>
+                <line x1="32" y1="18" x2="32" y2="54" stroke="#18181B" stroke-width="2.5"/>
+                <!-- Spots -->
+                <circle cx="24" cy="30" r="2.8" fill="#18181B"/>
+                <circle cx="40" cy="30" r="2.8" fill="#18181B"/>
+                <circle cx="23" cy="41" r="2.5" fill="#18181B"/>
+                <circle cx="41" cy="41" r="2.5" fill="#18181B"/>
+                <circle cx="27" cy="48" r="2" fill="#18181B"/>
+                <circle cx="37" cy="48" r="2" fill="#18181B"/>
+              </g>
+            </svg>
+            <span class="bug-toast" id="bugToast">Caught! +10 XP</span>
+          </button>
+
+          <h1 class="hero-title">
+            <span class="word-beauty">BEAUTY</span>
+            <span class="title-row-2">
+              <span class="word-amp">&amp;</span>
+              <span class="word-the">THE</span>
+              <span class="word-bug" data-text="BUG">BUG</span>
+            </span>
+          </h1>
+
+          <p class="hero-tagline">
+            Design a UI. Choose your style &mdash;
+            <span class="highlight-good">Create something beautiful</span>
+            or <span class="highlight-rage">something that can annoy</span>.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary btn-lg open-register">
+              Register Now
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+            <a href="#playground" class="btn btn-outline btn-lg">
+              Try Interactive UI Duel
+            </a>
+          </div>
+
+          <div class="hero-chips">
+            <span class="chip"><span class="chip-dot blue"></span> FY Students Only</span>
+            <span class="chip"><span class="chip-dot yellow"></span> 19th December &bull; Saturday</span>
+            <span class="chip"><span class="chip-dot green"></span> ₹69 Solo / ₹119 Duo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moving Marquee Strip -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>BEAUTY &amp; THE BUG</span>
+        <span class="sep">&bull;</span>
+        <span>GOOD UI VS RAGEBAIT UI</span>
+        <span class="sep">&bull;</span>
+        <span>19TH DECEMBER (SATURDAY)</span>
+        <span class="sep">&bull;</span>
+        <span>GDG ON CAMPUS MITAOE &times; CIPHER</span>
+        <span class="sep">&bull;</span>
+        <span>FY STUDENTS</span>
+        <span class="sep">&bull;</span>
+        <span>BEAUTY &amp; THE BUG</span>
+        <span class="sep">&bull;</span>
+        <span>GOOD UI VS RAGEBAIT UI</span>
+        <span class="sep">&bull;</span>
+        <span>19TH DECEMBER (SATURDAY)</span>
+        <span class="sep">&bull;</span>
+        <span>GDG ON CAMPUS MITAOE &times; CIPHER</span>
+        <span class="sep">&bull;</span>
+        <span>FY STUDENTS</span>
+      </div>
+    </div>
+
+    <!-- Interactive Tracks Duel -->
+    <section id="tracks" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Choose Your Track</span>
+          <h2>Two Styles. One Creative Battleground.</h2>
+          <p>Interact with both live previews below &mdash; polish every pixel or engineer pure chaos.</p>
+        </div>
+
+        <div class="tracks-grid">
+          <!-- Track 1: Good UI -->
+          <article class="track-card track-good tilt-card reveal">
+            <div class="track-badge good-badge">Track 01 &bull; Aesthetic</div>
+            <div class="track-label-pill">Either make <strong>Good UI</strong></div>
+
+            <!-- Live Interactive Good UI Mini-App -->
+            <div class="mini-good-ui" id="miniGoodUi">
+              <div class="good-card-top">
+                <div class="good-gradient-box">
+                  <div class="good-pill-row">
+                    <span class="mini-pill">Design System</span>
+                    <span class="mini-pill active" id="goodPaletteName">Sunset</span>
+                  </div>
+                  <div class="skeleton-line w-70"></div>
+                  <div class="skeleton-line w-45"></div>
+                </div>
+
+                <div class="good-chart-box">
+                  <div class="chart-bars" id="goodChartBars">
+                    <span style="--h: 45%"></span>
+                    <span style="--h: 78%"></span>
+                    <span style="--h: 60%"></span>
+                    <span style="--h: 92%"></span>
+                    <span style="--h: 55%"></span>
+                  </div>
+                  <button type="button" class="mini-action-btn" id="shuffleChartBtn">Animate Data</button>
+                </div>
+              </div>
+
+              <div class="good-card-bottom">
+                <div class="palette-switcher">
+                  <span>Theme:</span>
+                  <button type="button" class="swatch s-sunset active" data-palette="sunset" aria-label="Sunset palette"></button>
+                  <button type="button" class="swatch s-ocean" data-palette="ocean" aria-label="Ocean palette"></button>
+                  <button type="button" class="swatch s-mint" data-palette="mint" aria-label="Mint palette"></button>
+                </div>
+                <button type="button" class="zen-pill-btn" id="zenHealBtn">✨ Heal Rage (-15%)</button>
+                <span class="delight-score">Delight: <strong id="delightScore">98%</strong></span>
+              </div>
+            </div>
+
+            <p class="track-desc">
+              Clean hierarchy, silky micro-interactions, accessible contrast, and layouts that feel effortless to use.
+            </p>
+          </article>
+
+          <!-- Track 2: Ragebait UI -->
+          <article class="track-card track-rage tilt-card reveal">
+            <div class="track-badge rage-badge">Track 02 &bull; Chaotic</div>
+            <div class="track-label-pill rage-pill">or <strong>RAGEBAIT UI</strong></div>
+
+            <!-- Live Interactive RecipeHub Browser -->
+            <div class="mini-browser">
+              <div class="browser-bar">
+                <div class="browser-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="browser-url">recipehub.annoy/easy-5-min-pancakes</div>
+              </div>
+
+              <div class="browser-body">
+                <div class="recipe-header">
+                  <strong>RecipeHub</strong>
+                  <button type="button" class="fake-signup" id="fakeSignupBtn">SIGN UP</button>
+                </div>
+                <div class="ad-banner" id="adBanner">HOT SINGLE PANCAKES IN YOUR AREA</div>
+
+                <div class="recipe-content">
+                  <h4>Easy 5-Min Pancakes</h4>
+                  <p class="recipe-blur">Step 1: First, let me tell you about my grandmother&rsquo;s 1984 summer in...</p>
+                  <button type="button" class="btn-trigger-popup" id="triggerPopupBtn">Read Recipe &rarr;</button>
+                </div>
+
+                <!-- Annoying Popup inside mini-browser -->
+                <div class="annoying-popup" id="annoyingPopup">
+                  <button type="button" class="tiny-x" id="tinyXBtn" title="Good luck clicking this">&times;</button>
+                  <strong id="popupTitle">WAIT! Don&rsquo;t go!</strong>
+                  <p id="popupSub">Subscribe to read the rest of this pancake.</p>
+                  <input type="text" value="your-soul@please.com" readonly aria-label="Email" />
+                  <button type="button" class="spam-btn" id="spamBtn">YES, I LOVE SPAM</button>
+                </div>
+
+                <!-- Cookie Bar -->
+                <div class="cookie-bar" id="cookieBar">
+                  <span>We use cookies and also your soul.</span>
+                  <button type="button" class="accept-all-btn" id="acceptSoulBtn">ACCEPT ALL</button>
+                </div>
+              </div>
+            </div>
+
+            <p class="track-desc">
+              Runaway buttons, fake close icons, hostile cookie banners, and delightfully infuriating user flows.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Playground Section -->
+    <section id="playground" class="section playground-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Interactive Sandbox</span>
+          <h2>Test Your Patience 😈</h2>
+          <p>Try these 6 live ragebait experiments &mdash; watch your Rage-O-Meter climb.</p>
+        </div>
+
+        <!-- Live Rage-O-Meter -->
+        <div class="rage-meter-bar reveal" id="rageMeterBar">
+          <div class="rage-meter-info">
+            <span class="rage-meter-label">🔥 Rage-O-Meter: <strong id="rageStatusText">0% (Peaceful)</strong></span>
+            <button type="button" class="reset-link" id="resetRageBtn">Calm Down</button>
+          </div>
+          <div class="rage-track">
+            <div class="rage-fill" id="rageFill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="playground-grid">
+          <!-- Game 1: Runaway Button -->
+          <div class="play-card reveal">
+            <div class="play-header">
+              <span class="play-tag">01 / Dodge</span>
+              <h3>Catch the &ldquo;Skip Ad&rdquo; Button</h3>
+            </div>
+            <p class="play-sub">Try clicking it. Spoiler: it has trust issues.</p>
+            <div class="dodge-arena" id="dodgeArena">
+              <span class="arena-taunt" id="dodgeTaunt">Catch me if you can!</span>
+              <button type="button" class="dodge-btn" id="dodgeBtn">Skip Ad &times;</button>
+            </div>
+            <div class="play-footer">
+              <span>Dodges: <strong id="dodgeCount">0</strong></span>
+              <button type="button" class="reset-link" id="resetDodgeBtn">Reset</button>
+            </div>
+          </div>
+
+          <!-- Game 2: Gravity Volume Slider -->
+          <div class="play-card reveal">
+            <div class="play-header">
+              <span class="play-tag">02 / Gravity UI</span>
+              <h3>Set Volume to Exactly 50%</h3>
+            </div>
+            <p class="play-sub">Careful: the slider is tilted downhill &amp; hates 50%.</p>
+            <div class="slider-arena">
+              <div class="vol-readout" id="volReadout">0%</div>
+              <div class="tilted-slider-wrap" id="tiltedSliderWrap">
+                <input type="range" min="0" max="100" value="0" class="cursed-slider" id="cursedSlider" aria-label="Cursed volume slider" />
+              </div>
+              <div class="slider-msg" id="sliderMsg">Drag &amp; try to hold it at 50%...</div>
+            </div>
+            <div class="play-footer">
+              <span>Attempts: <strong id="sliderAttempts">0</strong></span>
+              <span class="status-pill" id="sliderStatus">Locked</span>
+            </div>
+          </div>
+
+          <!-- Game 3: Swarm Bug Squasher -->
+          <div class="play-card reveal">
+            <div class="play-header">
+              <span class="play-tag">03 / Swarm Reflex</span>
+              <h3>Debug Production</h3>
+            </div>
+            <p class="play-sub">Squash the escaping bugs before they multiply.</p>
+            <div class="bug-arena" id="bugArena">
+              <button type="button" class="mini-bug" data-bug="0" aria-label="Click the bug">🐞</button>
+              <button type="button" class="mini-bug" data-bug="1" aria-label="Click the bug">🐛</button>
+              <button type="button" class="mini-bug" data-bug="2" aria-label="Click the bug">🦟</button>
+            </div>
+            <div class="play-footer">
+              <span>Squashed: <strong id="squashCount">0</strong></span>
+              <span class="status-pill" id="bugRank">Intern</span>
+            </div>
+          </div>
+
+          <!-- Game 4: Phone Number Roulette -->
+          <div class="play-card reveal">
+            <div class="play-header">
+              <span class="play-tag">04 / Form Hell</span>
+              <h3>Verify Your Phone Number</h3>
+            </div>
+            <p class="play-sub">Type it? No. Roll the RNG wheel until it matches yours.</p>
+            <div class="phone-arena">
+              <div class="phone-display" id="phoneDisplay">+91 98234 11092</div>
+              <div class="phone-actions">
+                <button type="button" class="phone-btn" id="rollPhoneBtn">🎲 No, Roll Again</button>
+                <button type="button" class="phone-btn phone-yes" id="confirmPhoneBtn">Yes, That&rsquo;s Mine</button>
+              </div>
+              <div class="slider-msg" id="phoneMsg">Odds: 1 in 9,000,000,000</div>
+            </div>
+            <div class="play-footer">
+              <span>Rolls: <strong id="phoneRolls">0</strong></span>
+              <span class="status-pill" id="phoneStatus">Unverified</span>
+            </div>
+          </div>
+
+          <!-- Game 5: Infinite Terms & Conditions -->
+          <div class="play-card reveal">
+            <div class="play-header">
+              <span class="play-tag">05 / Dark Pattern</span>
+              <h3>Accept Terms &amp; Conditions</h3>
+            </div>
+            <p class="play-sub">Scroll to the very bottom to unlock &ldquo;I Agree&rdquo;.</p>
+            <div class="terms-arena">
+              <div class="terms-scroll" id="termsScroll">
+                <p><strong>Clause 1:</strong> You acknowledge that Comic Sans is an option.</p>
+                <p><strong>Clause 2:</strong> Clicking &ldquo;Close&rdquo; may open two more popups.</p>
+                <p><strong>Clause 3:</strong> Your mouse cursor is slightly off-center today.</p>
+                <p><strong>Clause 4:</strong> Keep scrolling... almost there...</p>
+                <p><strong>Clause 5:</strong> Wait, we just added another clause while you read.</p>
+              </div>
+              <button type="button" class="terms-agree-btn" id="termsAgreeBtn" disabled>I Agree (Scroll Down)</button>
+            </div>
+            <div class="play-footer">
+              <span>Clauses read: <strong id="clauseCount">5</strong></span>
+              <span class="status-pill" id="termsStatus">Scroll Locked</span>
+            </div>
+          </div>
+
+          <!-- Game 6: 99% Fake Loading Trap -->
+          <div class="play-card reveal">
+            <div class="play-header">
+              <span class="play-tag">06 / Fake Progress</span>
+              <h3>Download Free UI Kit</h3>
+            </div>
+            <p class="play-sub">Super fast fiber-optic UI delivery. Almost done!</p>
+            <div class="loader-arena">
+              <div class="loader-pct" id="loaderPct">0%</div>
+              <div class="loader-track">
+                <div class="loader-fill" id="loaderFill" style="width: 0%"></div>
+              </div>
+              <button type="button" class="phone-btn" id="startLoadBtn">Start Download</button>
+              <div class="slider-msg" id="loaderMsg">Ready when you are.</div>
+            </div>
+            <div class="play-footer">
+              <span>Stuck loops: <strong id="stuckCount">0</strong></span>
+              <span class="status-pill" id="loaderStatus">Idle</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Details & Fee Switcher -->
+    <section id="details" class="section">
+      <div class="container">
+        <div class="details-card reveal">
+          <div class="details-left">
+            <span class="eyebrow">Event Brief</span>
+            <h2>Everything You Need to Know</h2>
+
+            <div class="info-list">
+              <div class="info-item">
+                <span class="info-icon" aria-hidden="true">🎓</span>
+                <div>
+                  <span class="info-label">Eligibility</span>
+                  <strong class="info-value blue-text">FY Students</strong>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <span class="info-icon" aria-hidden="true">📅</span>
+                <div>
+                  <span class="info-label">Date</span>
+                  <strong class="info-value"><span class="red-text">19th December</span> | Saturday</strong>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <span class="info-icon" aria-hidden="true">📍</span>
+                <div>
+                  <span class="info-label">Venue</span>
+                  <strong class="info-value">Will be announced <span class="red-text">soon...</span></strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Countdown -->
+            <div class="countdown-box" aria-label="Countdown to 19th December">
+              <div class="cd-unit"><span id="cdDays">12</span><small>Days</small></div>
+              <div class="cd-sep">:</div>
+              <div class="cd-unit"><span id="cdHours">00</span><small>Hrs</small></div>
+              <div class="cd-sep">:</div>
+              <div class="cd-unit"><span id="cdMins">00</span><small>Min</small></div>
+              <div class="cd-sep">:</div>
+              <div class="cd-unit"><span id="cdSecs">00</span><small>Sec</small></div>
+            </div>
+          </div>
+
+          <div class="details-right">
+            <div class="fee-widget">
+              <span class="fee-label">Registration Fee</span>
+              <div class="tier-toggle" role="group" aria-label="Team Size">
+                <button type="button" class="tier-btn active" data-tier="solo">Individual</button>
+                <button type="button" class="tier-btn" data-tier="duo">Duo (2 Members)</button>
+              </div>
+              <div class="fee-display">
+                <span class="currency">₹</span>
+                <span class="fee-amount" id="feeAmount">69</span>
+              </div>
+              <p class="fee-note" id="feeNote">Solo designer entry &bull; Full event access</p>
+              <button type="button" class="btn btn-primary btn-block open-register">
+                Lock Your Spot
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Register / QR Section -->
+    <section id="register" class="section register-section">
+      <div class="container">
+        <div class="register-box reveal">
+          <div class="register-copy">
+            <span class="script-note">For registration</span>
+            <h2>Register Now</h2>
+            <p class="creative-signoff">See You on the Creative Side!</p>
+            <div class="register-actions">
+              <button type="button" class="btn btn-primary btn-lg open-register">
+                Open Registration Pass
+              </button>
+              <button type="button" class="btn btn-outline btn-lg" id="copyEventInfoBtn">
+                Copy Event Details
+              </button>
+            </div>
+          </div>
+
+          <div class="qr-card">
+            <span class="scan-label">Scan me &crarr;</span>
+            <div class="qr-frame" id="qrFrame" aria-label="Registration QR Code">
+              <!-- Crisp SVG QR Matrix -->
+              <svg viewBox="0 0 120 120" width="140" height="140" class="qr-svg" role="img" aria-label="Scan QR to Register">
+                <rect width="120" height="120" fill="#FFFFFF"/>
+                <!-- Top-left finder -->
+                <rect x="8" y="8" width="28" height="28" fill="none" stroke="#18181B" stroke-width="4"/>
+                <rect x="16" y="16" width="12" height="12" fill="#18181B"/>
+                <!-- Top-right finder -->
+                <rect x="84" y="8" width="28" height="28" fill="none" stroke="#18181B" stroke-width="4"/>
+                <rect x="92" y="16" width="12" height="12" fill="#18181B"/>
+                <!-- Bottom-left finder -->
+                <rect x="8" y="84" width="28" height="28" fill="none" stroke="#18181B" stroke-width="4"/>
+                <rect x="16" y="92" width="12" height="12" fill="#18181B"/>
+                <!-- Data modules -->
+                <path d="M44 10h6v6h-6zM56 10h6v12h-6zM68 10h6v6h-6zM44 22h6v6h-6zM68 22h10v6H68zM44 34h12v6H44zM62 34h6v6h-6zM10 44h6v6h-6zM22 44h12v6H22zM44 44h6v12h-6zM56 44h12v6H56zM74 44h6v6h-6zM86 44h12v6H86zM104 44h6v12h-6zM16 56h12v6H16zM34 56h6v6h-6zM56 56h6v12h-6zM68 56h12v6H68zM92 56h6v6h-6zM10 68h6v10h-6zM28 68h12v6H28zM44 68h6v6h-6zM74 68h6v12h-6zM86 68h12v6H86zM44 80h12v6H44zM62 80h6v6h-6zM98 80h12v6H98zM44 92h6v12h-6zM56 92h12v6H56zM80 92h6v6h-6zM92 92h12v12H92zM62 104h12v6H62zM80 104h6v6h-6z" fill="#18181B"/>
+              </svg>
+              <div class="qr-scan-line"></div>
+            </div>
+            <span class="qr-caption">GDG MITAOE &times; CIPHER</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>Beauty &amp; The Bug</strong> &mdash; GDG On Campus MITAOE &times; CIPHER</p>
+      <p class="footer-sub">UI Competition for FY Students &bull; 19th December</p>
+    </div>
+  </footer>
+
+  <!-- Registration Modal -->
+  <div class="modal-backdrop" id="registerModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      <span class="eyebrow">Registration Pass</span>
+      <h3 id="modalTitle">Join Beauty &amp; The Bug</h3>
+      <p class="modal-sub">FY Students &bull; 19th December (Saturday)</p>
+
+      <form id="regForm" class="reg-form">
+        <label>
+          Full Name
+          <input type="text" required placeholder="e.g. Aarav Sharma" id="regName" />
+        </label>
+        <label>
+          Preferred Track
+          <select id="regTrack">
+            <option value="Good UI">Good UI (Beauty)</option>
+            <option value="Ragebait UI">Ragebait UI (The Bug)</option>
+            <option value="Undecided">Surprise Me</option>
+          </select>
+        </label>
+        <div class="reg-tier-row">
+          <label class="radio-pill">
+            <input type="radio" name="regTier" value="69" checked />
+            <span>Individual (₹69)</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="regTier" value="119" />
+            <span>Duo (₹119)</span>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Generate Preview Pass</button>
+      </form>
+
+      <div class="reg-success" id="regSuccess" hidden>
+        <div class="success-badge">&#10003; Pass Preview Ready</div>
+        <p id="regSummary"></p>
+        <p class="modal-note">Scan the official QR on the event poster/page to complete final payment &amp; registration.</p>
+        <button type="button" class="btn btn-outline btn-block" id="resetRegBtn">Register Another</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Annoying Floating BugBot (Ragebait Mode / High Rage) -->
+  <div class="bugbot-wrap" id="bugBotWrap" hidden>
+    <div class="bugbot-bubble" id="bugBotBubble">
+      <button type="button" class="bugbot-x" id="bugBotClose" aria-label="Close BugBot">&times;</button>
+      <strong id="bugBotTitle">BugBot Helper 🤖</strong>
+      <p id="bugBotMsg">Hi! I noticed you are still breathing. Need help registering?</p>
+      <div class="bugbot-btns">
+        <button type="button" id="bugBotNoBtn">Leave me alone</button>
+        <button type="button" id="bugBotYesBtn">Okay fine</button>
+      </div>
+    </div>
+    <button type="button" class="bugbot-fab" id="bugBotFab" aria-label="BugBot">😈</button>
+  </div>
+
+  <!-- Global Ragebait Toast -->
+  <div class="global-toast" id="globalToast" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
